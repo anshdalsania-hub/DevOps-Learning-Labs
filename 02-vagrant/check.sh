@@ -28,7 +28,7 @@ case "$N" in
    ok 'ping -c1 -W2 $IP' "laptop can ping $IP"
    ok '[ "$(vm nproc)" = 2 ]' "2 CPUs"
    ok '[ "$(vm "free -m" | awk "/Mem:/{print \$2}")" -gt 1400 ]' "RAM about 1536 MB (after vagrant reload)"
-   ok '! grep "public_network" Vagrantfile' "no public_network (VM not exposed on office LAN)" ;;
+   ok '! grep -v "^\s*#" Vagrantfile | grep "public_network"' "no public_network (VM not exposed on office LAN)" ;;
 2) ok 'grep "synced_folder" Vagrantfile' "Vagrantfile has a synced_folder"
    ok '[ -f code/hello.txt ]' "laptop: code/hello.txt exists"
    ok 'vm "cat /opt/code/hello.txt"' "VM sees it at /opt/code/hello.txt"
