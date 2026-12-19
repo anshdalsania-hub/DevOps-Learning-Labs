@@ -14,6 +14,8 @@ Needs: VirtualBox 7.x, Vagrant 2.4+, an Intel/AMD machine with ~6 GB free RAM.
   network can reach it, and Vagrant asks which network card to use. Private network is enough for every task here.
 - IPs must be in `192.168.56.x` — VirtualBox 7 blocks other host-only ranges by default.
 - First `vagrant up` of a box downloads it once (~0.5–1 GB). Boxes used: `ubuntu/jammy64`, `eurolinux-vagrant/centos-stream-9`.
+- During `up` you will see *"shared folder errors… guest additions… This is not an error message"*.
+  It's a version-mismatch warning between VirtualBox 7.1 and the box — synced folders still work. Ignore it.
 
 ## Cheat sheet
 ```
@@ -107,6 +109,9 @@ One Vagrantfile, three VMs:
 
 Every VM must reach the others **by name** (`ping db01` from web01). No DNS server — how do Linux
 servers resolve names locally? (Provision it, don't do it by hand.)
+
+Trap: setting `hostname` makes Vagrant add a line for the VM's **own** name to `/etc/hosts`.
+If your script checks "is my entry already there?" (to stay idempotent), check for something Vagrant didn't add.
 
 Think: many old tutorials use the box `centos/7`. Why would it fail today? (Hint: end of life + yum repos.)
 Common copy-paste bug: duplicating a VM block and forgetting to change its `hostname` — check yours.

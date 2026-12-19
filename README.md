@@ -12,7 +12,7 @@ Git "remotes" are local bare repos, so nothing is ever pushed to GitHub.
 | # | Topic | Required knowledge | Exercises | Needs | Status |
 |---|---|---|---|---|---|
 | 01 | [Git](01-git/README.md) | [CONCEPTS](01-git/CONCEPTS.md) — basic terminal | 9 — commits, branches, conflicts, remotes, leaked secrets, reflog, rebase, tags, release lines | git 2.28+ | tested |
-| 02 | [Vagrant & Linux servers](02-vagrant/README.md) | [CONCEPTS](02-vagrant/CONCEPTS.md) — Linux basics, systemctl, apt/yum | 9 — IP/RAM/CPU, synced folders, provisioning, manual vs automated web + WordPress setup, multi-VM, systemd + Tomcat | VirtualBox 7, Vagrant 2.4+, ~6 GB free RAM | **beta — not fully tested yet** |
+| 02 | [Vagrant & Linux servers](02-vagrant/README.md) | [CONCEPTS](02-vagrant/CONCEPTS.md) — Linux basics, systemctl, apt/yum | 9 — IP/RAM/CPU, synced folders, provisioning, manual vs automated web + WordPress setup, multi-VM, systemd + Tomcat | VirtualBox 7, Vagrant 2.4+, ~6 GB free RAM | tested (VirtualBox 7.1, Vagrant 2.4.9) |
 
 More topics will be added one by one (networking, bash scripting, AWS, CI/CD, Docker, Kubernetes, Terraform, Ansible, monitoring).
 The order loosely follows typical beginner-to-advanced DevOps courses. This repo is independent and contains no course material.
