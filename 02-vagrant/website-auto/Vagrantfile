@@ -1,0 +1,25 @@
+# Ex 6 — BROKEN on purpose. A teammate wrote this. `vagrant up` fails,
+# and even after you fix that, the site does not survive a reboot.
+# Find and fix all bugs. Read each error message — it tells you what is wrong.
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "eurolinux-vagrant/centos-stream-9"
+  config.vm.hostname = "website-auto"
+  config.vm.network "private_network", ip: "192.168.156.14"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = "1024MB"
+  end
+
+  config.vm.provision "shell", inline: <<-SHELL
+    yum install -y httpd wget unzip
+    systemctl start httpd
+    systemctl enabled httpd
+    mkdir -p /tmp/site && cd /tmp/site
+    wget -q https://www.tooplate.com/zip-templates/2135_mini_finance.zip
+    unzip -oq 2135_mini_finance.zip
+    cp -r 2135_mini_finance/* /var/www/html/
+    systemctl restart httpd
+    rm -rf /tmp/site
+  SHELL
+end

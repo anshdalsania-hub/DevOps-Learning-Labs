@@ -1,0 +1,7 @@
+# learner state — never commit
+progress.md
+01-git/work/
+.vagrant/
+*.log
+# synced folder used in Vagrant Ex 2
+02-vagrant/vm1/code/
